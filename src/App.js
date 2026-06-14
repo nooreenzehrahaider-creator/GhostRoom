@@ -3,7 +3,9 @@ import io from 'socket.io-client';
 import Home from './components/Home';
 import ChatRoom from './components/ChatRoom';
 import './App.css';
-const socket = io('https://ghostroom-backend-n8rx.onrender.com');
+const socket = io("https://ghostroom-backend-n8rx.onrender.com", {
+  transports: ["websocket", "polling"]
+});
 
 function App() {
   const [currentRoom, setCurrentRoom] = useState(null);
